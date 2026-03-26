@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes fichiers</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card" style="max-width: 560px;">
+    <h1>Mes fichiers</h1>
+    <p>Connecté en tant que <strong id="who"></strong></p>
+    <form method="post" action="/api/upload" enctype="multipart/form-data">
+      <label for="file">Envoyer un fichier</label>
+      <input id="file" name="file" type="file" required>
+      <button type="submit">Upload</button>
+    </form>
+    <h2>Liste</h2>
+    <ul class="files" id="list"></ul>
+    <p class="nav">
+      <a href="/api/logout">Déconnexion</a>
+      <a href="/">Accueil</a>
+    </p>
+    <div id="feedback" class="msg"></div>
+  </main>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const fb = document.getElementById('feedback');
+    if (p.get('msg') === 'uploaded') { fb.classList.add('ok'); fb.textContent = 'Fichier enregistré.'; }
+    const e = p.get('err');
+    if (e === 'no_file') fb.textContent = 'Aucun fichier choisi.';
+    else if (e) fb.textContent = e;
+
+    fetch('/api/me').then(r => {
+      if (r.status === 401) { location.href = '/login.html'; return null; }
+      return r.json();
+    }).then(data => {
+      if (!data || !data.ok) return;
+      document.getElementById('who').innerHTML = data.username;
+
+      return fetch('/api/files');
+    }).then(r => r && r.json()).then(files => {
+      if (!files) return;
+      const ul = document.getElementById('list');
+      ul.innerHTML = '';
+      files.forEach(f => {
+        const li = document.createElement('li');
+        const name = document.createElement('span');
+        name.innerHTML = f.original_name;
+        const a = document.createElement('a');
+        a.href = '/api/download?name=' + encodeURIComponent(f.stored_name);
+        a.textContent = 'Télécharger';
+        a.className = 'btn';
+        a.style.marginTop = '0';
+        li.appendChild(name);
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

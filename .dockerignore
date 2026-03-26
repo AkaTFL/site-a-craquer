@@ -1,0 +1,6 @@
+node_modules
+.git
+uploads
+*.md
+.env
+.cursor

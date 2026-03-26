@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Connexion</h1>
+    <form method="post" action="/api/login" autocomplete="off">
+      <label for="username">Nom d’utilisateur</label>
+      <input id="username" name="username" type="text" required>
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" required>
+      <button type="submit">Se connecter</button>
+    </form>
+    <p><a href="/register.html">Créer un compte</a></p>
+    <div id="feedback" class="msg"></div>
+  </main>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const err = p.get('err');
+    const msg = p.get('msg');
+    const el = document.getElementById('feedback');
+    if (msg === 'ok') { el.classList.add('ok'); el.textContent = 'Compte créé, connectez-vous.'; }
+    else if (err === 'bad') el.textContent = 'Identifiants incorrects.';
+    else if (err) el.innerHTML = err;
+  </script>
+</body>
+</html>

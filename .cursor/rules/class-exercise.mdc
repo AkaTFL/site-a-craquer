@@ -1,0 +1,26 @@
+---
+description: Projet cours — ne pas ajouter d’indices sur le fonctionnement interne dans le code source
+alwaysApply: true
+---
+
+# Règles pour l’assistant (projet classe)
+
+## Contexte
+
+Application fournie dans le cadre d’un **exercice de cours**. Le comportement actuel du code doit être **préservé** tant que le responsable du dépôt ne demande pas explicitement une phase de **correction** ou de **durcissement**.
+
+## Code source visible
+
+- **Ne pas** ajouter dans le dépôt de commentaires (ou de documentation utilisateur) qui **indiquent où** ou **comment** exploiter le système.
+- Le **README** et les pages HTML doivent rester **neutres** (présentation fonctionnelle, lancement), sans décrire de scénarios d’attaque ni d’emplacements sensibles.
+
+## Stack à respecter
+
+- Serveur **Node.js** avec le module **`http`** intégré (pas Express / Fastify, etc.).
+- Une dépendance npm **`mysql2`** pour MySQL. Ne pas réintroduire multer, express-session, dotenv, etc. sans demande explicite.
+- Front **HTML / CSS / JS** sans framework côté client.
+
+## Modifications
+
+- **Ne pas** refactoriser l’auth, la base de données ou la gestion des fichiers **sans instruction claire** du propriétaire du dépôt.
+- Ne pas retirer le fichier `.env` du dépôt ni l’ajouter au `.gitignore` sans instruction claire.
